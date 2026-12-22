@@ -74,7 +74,7 @@ function planetStyle(f) {
   if (iso(state.t) < planet.meta.since || !state.types.has("withheld") || (p.cls !== "dark" && p.cls !== "thin")) return off;
   const share = r.expected ? r.n / r.expected : 1;
   if (!r.gone && !(iso(state.t) >= "2026-03-16" && share < .5)) return off;
-  return { stroke: false, fill: true, fillColor: hatch(css("--withheld"), r.gone || share < .1 ? 5 : 9, 1), fillOpacity: 1 };
+  return { stroke: false, fill: true, fillColor: hatch(css("--withheld"), p.cls === "dark" ? 5 : 11, 1), fillOpacity: 1 };
 }
 function planetTip(f) {
   const r = planetShare(f), p = f.properties;
@@ -86,7 +86,7 @@ async function showPlanet() {
   if (state.planet) {
     try { planet ||= await load("data/planet.geojson"); } catch { $("#planet-note").textContent = "Planet's catalogue has not been measured yet."; return; }
     planetLayer = L.geoJSON(planet, { renderer: L.canvas({ pane: "planet" }), pane: "planet", interactive: false, style: planetStyle }).addTo(map);
-    $("#planet-note").textContent = `Orange cross-hatch: images captured on this date were still missing from Planet's catalogue on ${nice(planet.meta.queried)}. Images withheld at first and released later, as over Iran, do not show as missing.`;
+    $("#planet-note").textContent = `Orange cross-hatch: images captured on this date were still missing (wider hatch: partly missing) from Planet's catalogue on ${nice(planet.meta.queried)}. Images withheld at first and released later, as over Iran, do not show as missing.`;
   } else $("#planet-note").textContent = "";
   draw();
 }

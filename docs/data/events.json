@@ -59,7 +59,7 @@
    "applies_to": "new collection",
    "stated_reason": "Protect allied and civilian personnel; keep imagery from being used for targeting",
    "disputed": false,
-   "note": "Iran was explicitly excluded. The notice also named undefined “adjacent conflict zones”, not drawn. AFP does not list Iraq by name; the Washington Post does. “Gulf States” is drawn here as Bahrain, Kuwait, Oman, Qatar, Saudi Arabia and the UAE; that reading is ours. Whether open water in the Gulf was held is unknown.",
+   "note": "Iran was explicitly excluded. The notice also named undefined “adjacent conflict zones”, not drawn. AFP does not list Iraq by name; the Washington Post does. “Gulf States” is drawn here as Bahrain, Kuwait, Oman, Qatar, Saudi Arabia and the UAE; that reading is ours. The measured gap is narrower: most of Saudi Arabia and Oman is in the catalogue, while the Gulf's open water is not.",
    "sources": [
     {
      "label": "AFP via Al-Monitor, 6 Mar 2026",
@@ -98,7 +98,7 @@
    "applies_to": "new collection",
    "stated_reason": "Protect allied and civilian personnel; keep imagery from being used for targeting",
    "disputed": false,
-   "note": "Extended to all of Iran and “nearby allied bases” (bases not listed). Reports date the change between 9 and 11 March; 10 March is used. Planet said then that no government had ordered it. “Gulf States” is drawn here as Bahrain, Kuwait, Oman, Qatar, Saudi Arabia and the UAE; that reading is ours. Whether open water in the Gulf was held is unknown.",
+   "note": "Extended to all of Iran and “nearby allied bases” (bases not listed). Reports date the change between 9 and 11 March; 10 March is used. Planet said then that no government had ordered it. “Gulf States” is drawn here as Bahrain, Kuwait, Oman, Qatar, Saudi Arabia and the UAE; that reading is ours. The measured gap is narrower: most of Saudi Arabia and Oman is in the catalogue, while the Gulf's open water is not.",
    "sources": [
     {
      "label": "Washington Post via Spokesman-Review, 12 Mar 2026",
@@ -180,7 +180,7 @@
    "applies_to": "new collection and archive from 9 Mar 2026",
    "stated_reason": "Protect allied and civilian personnel; keep imagery from being used for targeting",
    "disputed": true,
-   "note": "Back-dated to imagery from 9 March, after a US government request. DISPUTED after 1 July: SatNews described a rollback across the Middle East; Middle East Eye reported on 28 August that most of the Gulf suspension remained. In November access was “partially restored”, with no area given. “Gulf States” is drawn here as Bahrain, Kuwait, Oman, Qatar, Saudi Arabia and the UAE; that reading is ours. Whether open water in the Gulf was held is unknown.",
+   "note": "Back-dated to imagery from 9 March, after a US government request. DISPUTED after 1 July: SatNews described a rollback across the Middle East; Middle East Eye reported on 28 August that most of the Gulf suspension remained. In November access was “partially restored”, with no area given. “Gulf States” is drawn here as Bahrain, Kuwait, Oman, Qatar, Saudi Arabia and the UAE; that reading is ours. The measured gap is narrower: most of Saudi Arabia and Oman is in the catalogue, while the Gulf's open water is not.",
    "sources": [
     {
      "label": "Reuters via Al-Monitor, 4 Apr 2026",
@@ -320,6 +320,42 @@
     {
      "label": "Militarnyi, 29 Nov 2026",
      "url": "https://militarnyi.com/en/news/u-s-pressures-satellite-companies-to-restrict-access-to-middle-east-imagery/",
+     "read": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "id": "planet-measured",
+   "lane": "Planet: measured gap in catalogue",
+   "provider": "Planet",
+   "sensor": "optical",
+   "control_type": "withheld",
+   "title": "Images still missing from the catalogue",
+   "start": "2026-03-09",
+   "end": null,
+   "end_status": "ongoing_as_of",
+   "last_evidence": "2026-12-22",
+   "areas": [],
+   "geometry_confidence": "measured",
+   "legal_basis": "voluntary_request",
+   "applies_to": "new collection and archive from 9 Mar 2026",
+   "stated_reason": "Protect allied and civilian personnel; keep imagery from being used for targeting",
+   "disputed": false,
+   "note": "Regular coverage stops after 8 March 2026 across most of the affected cells, matching the reported cut-off, and was still missing on 22 December. It covers 99% of the open water of the Persian Gulf, Kuwait, Bahrain, Qatar, the Strait of Hormuz, the Levant, and parts of Iraq, the UAE and the Red Sea, plus separate patches in Saudi Arabia and Oman. Iran is almost entirely back. Seen from one account. The counts show that images are absent, not why.",
+   "sources": [
+    {
+     "label": "Planet Data API image counts, measured for this map",
+     "url": "https://docs.planet.com/develop/apis/data/",
+     "read": "2026-12-22"
+    },
+    {
+     "label": "Reuters via Al-Monitor, 4 Apr 2026",
+     "url": "https://www.al-monitor.com/originals/2026/04/satellite-firm-planet-labs-indefinitely-withhold-iran-war-images",
+     "read": "2026-12-22"
+    },
+    {
+     "label": "Middle East Eye, 28 Aug 2026",
+     "url": "https://www.middleeasteye.net/news/us-satellite-imagery-restrictions-leave-journalists-dark-iran-and-gaza",
      "read": "2026-12-22"
     }
    ]

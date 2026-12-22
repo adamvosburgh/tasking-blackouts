@@ -19,12 +19,13 @@ S = {
  "eu": ["Council Decision (CFSP) 2026/1716, third-party copy", "https://lawplayer.com/eu/act/32026D1716", READ],
  "bcat": ["Bellingcat, 29 Oct 2026", "https://www.bellingcat.com/news/2026/10/29/eu-satellite-imagery-delayed-over-gaza-and-parts-of-west-bank-by-24-hours/", READ],
  "sj": ["Secjuice tile sweep, Nov 2026", "https://secjuice.com/europes-next-day-satellite-zone-covers-tel-aviv-not-jerusalem/", NOT],
+ "pl": ["Planet Data API image counts, measured for this map", "https://docs.planet.com/develop/apis/data/", READ],
  "cdse": ["Copernicus catalogue, measured for this map", "https://catalogue.dataspace.copernicus.eu/odata/v1/Products", READ],
  "fr": ["Federal Register 2020-15770, 21 Jul 2020", "https://www.federalregister.gov/documents/2020/07/21/2020-15770/notice-of-findings-regarding-commercial-availability-of-non-us-satellite-imagery-with-respect-to", NOT],
  "cfr": ["15 CFR part 960", "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-IX/subchapter-D/part-960", NOT],
  "agha": ["Zena Agha, via The Business Standard", "https://www.tbsnews.net/analysis/israel-cant-hide-evidence-its-occupation-anymore-116344", NOT],
 }
-GCC = "“Gulf States” is drawn here as Bahrain, Kuwait, Oman, Qatar, Saudi Arabia and the UAE; that reading is ours. Whether open water in the Gulf was held is unknown."
+GCC = "“Gulf States” is drawn here as Bahrain, Kuwait, Oman, Qatar, Saudi Arabia and the UAE; that reading is ours. The measured gap is narrower: most of Saudi Arabia and Oman is in the catalogue, while the Gulf's open water is not."
 EV = []
 
 
@@ -57,6 +58,10 @@ ev("planet-apr-levant", "Planet: Gaza, Israel, Lebanon", "Planet", "withheld", "
    evidence="2026-08-28", applies="new collection and archive from 9 Mar 2026", reason=WAR)
 ev("planet-jul-delay", "Planet: Iran", "Planet", "time_delay", "Delay reinstated, length not found", "2026-07-10", None, "unknown", ["IRN", "PAK", "AFG", "TKM", "UZB", "AZE"],
    "named_area", "company_policy", ["sfgate", "mil"], "Also Pakistan, Afghanistan, Turkmenistan, Uzbekistan and Azerbaijan. Rests on excerpts of one article that could not be opened. Treat as a lead.", evidence="2026-07-10")
+ev("planet-measured", "Planet: measured gap in catalogue", "Planet", "withheld", "Images still missing from the catalogue", "2026-03-09", None, "ongoing_as_of", [],
+   "measured", "voluntary_request", ["pl", "reuters", "mee"],
+   "Regular coverage stops after 8 March 2026 across most of the affected cells, matching the reported cut-off, and was still missing on 22 December. It covers 99% of the open water of the Persian Gulf, Kuwait, Bahrain, Qatar, the Strait of Hormuz, the Levant, and parts of Iraq, the UAE and the Red Sea, plus separate patches in Saudi Arabia and Oman. Iran is almost entirely back. Seen from one account. The counts show that images are absent, not why.",
+   evidence="2026-12-22", applies="new collection and archive from 9 Mar 2026", reason=WAR)
 ev("vantor", "Vantor: “parts of the Middle East”", "Vantor (formerly Maxar)", "customer_control", "Limits on who may task or buy", "2026-03-10", None, "unknown", [],
    "named_area", "company_policy", ["wapo", "reuters", "f24", "mil"], "NOT DRAWN: Vantor has only said “parts of the Middle East”, so any outline would be invented. It can limit who tasks new images or buys archive. It says this is its own policy. Start is approximate (reported 10 to 12 March).",
    evidence="2026-11-29", applies="new collection and archive", reason="Company policy on areas where allied forces operate")

@@ -13,7 +13,7 @@ The address bar always links to the current view, for example `#date=2026-05-10&
 | `events.json` | `scripts/build_events.py` | Reported and legal restrictions, with sources. Edit the script, not the JSON |
 | `s2.geojson`, `s1.geojson` | `scripts/fetch_sentinel.py`, then `scripts/build_sentinel.py` | Measured release delays, by half-month |
 | `countries.geojson`, `areas.geojson` | `scripts/build_base.py` | Natural Earth 1:10m boundaries |
-| `planet.geojson` | `scripts/probe_planet.py` | Not made yet; needs an API key |
+| `planet.geojson` | `scripts/probe_planet.py` | Image counts in Planet's catalogue by capture date, at points on a grid |
 
 Update the measured layers (no key needed; windows already in `cache/` are skipped):
 
@@ -23,5 +23,5 @@ Update the measured layers (no key needed; windows already in `cache/` are skipp
 
 ## Planet
 
-Copy `.env.example` to `.env`, add the API key, then run `python3 scripts/probe_planet.py check`.
-It only searches the catalogue. It never orders or downloads imagery. `.env` is ignored by git.
+Copy `.env.example` to `.env`, add the API key, then run `python3 scripts/probe_planet.py check`
+and `python3 scripts/probe_planet.py run` (about 25 minutes the first time each day). It only asks for image counts. It never orders or downloads imagery. `.env` is ignored by git.

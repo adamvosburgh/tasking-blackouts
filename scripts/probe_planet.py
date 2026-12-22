@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.planet.com/data/v1/"
-BOX = (32, 12, 65, 40)      # west, south, east, north
+BOX = (28, 12, 65, 40)      # west, south, east, north
 SIZES = (1, .5, .25)        # cell sizes in degrees, coarse to fine
 SINCE = date(2026, 1, 1)
 BASE = ("2026-01-01", "2026-03-01")   # before the restrictions
