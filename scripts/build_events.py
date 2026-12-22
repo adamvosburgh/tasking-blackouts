@@ -30,10 +30,10 @@ EV = []
 
 
 def ev(id, lane, provider, control, title, start, end, end_status, areas, conf, basis, sources, note, sensor="optical",
-       applies="new collection", evidence=None, disputed=False, reason=""):
+       applies="new collection", evidence=None, disputed=False, reason="", status_note=""):
     EV.append(dict(id=id, lane=lane, provider=provider, sensor=sensor, control_type=control, title=title, start=start, end=end,
                    end_status=end_status, last_evidence=evidence, areas=areas, geometry_confidence=conf, legal_basis=basis,
-                   applies_to=applies, stated_reason=reason, disputed=disputed, note=note,
+                   applies_to=applies, stated_reason=reason, disputed=disputed, status_note=status_note, note=note,
                    sources=[dict(label=S[s][0], url=S[s][1], read=S[s][2]) for s in sources]))
 
 
@@ -47,17 +47,18 @@ ev("planet-mar6-gulf", "Planet: Gulf states, Iraq", "Planet", "time_delay", "96-
 for k, lane, areas in (("gulf", "Planet: Gulf states, Iraq", GULF + ["IRQ"]), ("iran", "Planet: Iran", ["IRN"])):
     ev(f"planet-mar10-{k}", lane, "Planet", "time_delay", "14-day delay", "2026-03-10", "2026-04-04", "known", areas, "named_area", "company_policy",
        ["wapo", "f24", "reuters"], "Extended to all of Iran and “nearby allied bases” (bases not listed). Reports date the change between 9 and 11 March; 10 March is used. Planet said then that no government had ordered it. " + (GCC if k == "gulf" else ""), reason=WAR)
-ev("planet-apr-gulf", "Planet: Gulf states, Iraq", "Planet", "withheld", "Withheld indefinitely, case by case", "2026-04-04", None, "unknown", GULF + ["IRQ"],
-   "named_area", "voluntary_request", ["reuters", "bbg", "mee", "satnews", "mil"],
-   "Back-dated to imagery from 9 March, after a US government request. DISPUTED after 1 July: SatNews described a rollback across the Middle East; Middle East Eye reported on 28 August that most of the Gulf suspension remained. In November access was “partially restored”, with no area given. " + GCC,
-   evidence="2026-08-28", disputed=True, applies="new collection and archive from 9 Mar 2026", reason=WAR)
+ev("planet-apr-gulf", "Planet: Gulf states, Iraq", "Planet", "withheld", "Withheld, case by case. Still missing in the areas measured", "2026-04-04", None, "ongoing_as_of", GULF + ["IRQ"],
+   "named_area", "voluntary_request", ["reuters", "bbg", "mee", "satnews", "mil", "pl"],
+   "Back-dated to imagery from 9 March, after a US government request. Reports conflicted after 1 July: SatNews described a rollback across the Middle East; Middle East Eye reported on 28 August that most of the Gulf suspension remained. Planet's catalogue on 22 December supports the second: images are still missing over all of Kuwait, Bahrain and Qatar, half of the UAE, a third of Iraq, a quarter of Oman and 8% of Saudi Arabia. " + GCC,
+   evidence="2026-12-22", applies="new collection and archive from 9 Mar 2026", reason=WAR)
 ev("planet-apr-iran", "Planet: Iran", "Planet", "withheld", "Withheld indefinitely, case by case", "2026-04-04", "2026-07-01", "known", ["IRN"], "named_area", "voluntary_request",
    ["reuters", "bbg", "mee"], "Back-dated to imagery from 9 March. Partly lifted on 1 July, “particularly over Iran” (Middle East Eye). Not everything was released.", applies="new collection and archive from 9 Mar 2026", reason=WAR)
-ev("planet-apr-levant", "Planet: Gaza, Israel, Lebanon", "Planet", "withheld", "Withheld indefinitely, case by case", "2026-04-04", None, "unknown", ["ISRAEL_CAP", "LBN"],
-   "named_area", "voluntary_request", ["reuters", "bbg", "mil"], "Israel and Lebanon come from Bloomberg’s list, which could not be re-read for this map. Militarnyi, citing a New York Times opinion piece, also names Gaza and southern Lebanon. No end date found.",
-   evidence="2026-08-28", applies="new collection and archive from 9 Mar 2026", reason=WAR)
+ev("planet-apr-levant", "Planet: Gaza, Israel, Lebanon", "Planet", "withheld", "Withheld, case by case. Still missing", "2026-04-04", None, "ongoing_as_of", ["ISRAEL_CAP", "LBN", "GAZA"],
+   "named_area", "voluntary_request", ["reuters", "bbg", "mil", "pl"], "Israel and Lebanon come from Bloomberg’s list, which could not be re-read for this map. Militarnyi, citing a New York Times opinion piece, also names Gaza and southern Lebanon. In Planet's catalogue on 22 December, images were still missing over all of Israel, Gaza and Lebanon.",
+   evidence="2026-12-22", applies="new collection and archive from 9 Mar 2026", reason=WAR)
 ev("planet-jul-delay", "Planet: Iran", "Planet", "time_delay", "Delay reinstated, length not found", "2026-07-10", None, "unknown", ["IRN", "PAK", "AFG", "TKM", "UZB", "AZE"],
-   "named_area", "company_policy", ["sfgate", "mil"], "Also Pakistan, Afghanistan, Turkmenistan, Uzbekistan and Azerbaijan. Rests on excerpts of one article that could not be opened. Treat as a lead.", evidence="2026-07-10")
+   "named_area", "company_policy", ["sfgate", "mil", "pl"], "Also Pakistan, Afghanistan, Turkmenistan, Uzbekistan and Azerbaijan. Rests on excerpts of one article that could not be opened. Treat as a lead. Checked at ten places in these six countries in July, September and December: new images were listed a median of 2 to 4 hours after capture, like a control area. That covers when images are listed. Whether downloads were held back could not be tested.", evidence="2026-07-10",
+   status_note="Delay reported in July. None seen in when images are listed")
 ev("planet-measured", "Planet: measured gap in catalogue", "Planet", "withheld", "Images still missing from the catalogue", "2026-03-09", None, "ongoing_as_of", [],
    "measured", "voluntary_request", ["pl", "reuters", "mee"],
    "Regular coverage stops after 8 March 2026 across most of the affected cells, matching the reported cut-off, and was still missing on 22 December. It covers 99% of the open water of the Persian Gulf, Kuwait, Bahrain, Qatar, the Strait of Hormuz, the Levant, and parts of Iraq, the UAE and the Red Sea, plus separate patches in Saudi Arabia and Oman. Iran is almost entirely back. Seen from one account. The counts show that images are absent, not why.",

@@ -119,7 +119,7 @@ function draw() {
   for (const [e, p] of live) for (const a of e.areas) {
     if (!shapes[a]) continue;
     const l = L.geoJSON(shapes[a], { pane: "reported", style: eventStyle(e, p) });
-    l.bindTooltip(`<b>${esc(shapes[a].properties.name)}</b><br>${esc(e.provider)}: ${esc(p === "unknown" ? "status unknown on this date" : e.title)}<br>${CONF[e.geometry_confidence]}`, { sticky: true });
+    l.bindTooltip(`<b>${esc(shapes[a].properties.name)}</b><br>${esc(e.provider)}: ${esc(p === "unknown" ? e.status_note || "status unknown on this date" : e.title)}<br>${CONF[e.geometry_confidence]}`, { sticky: true });
     l.on("click", () => { state.open = e.id; list(live); $(`[data-id="${e.id}"]`)?.scrollIntoView({ block: "nearest" }); });
     reported.addLayer(l);
   }
@@ -138,7 +138,7 @@ const until = e => e.end ? nice(e.end) : e.end_status === "unknown" ? `end unkno
 function list(live) {
   $("#active").innerHTML = live.map(([e, p]) => {
     const o = state.open === e.id;
-    return `<button class="item" data-id="${e.id}" aria-expanded="${o}">${p === "unknown" ? box("none", "var(--muted)", 1, "4 3") : swatch(e.control_type)}<span>${esc(e.lane)}<small>${p === "unknown" ? "Status unknown. Last known: " : ""}${esc(e.title)}${e.disputed && p === "active" && state.t >= utc("2026-07-01") ? " (disputed)" : ""}</small></span></button>` +
+    return `<button class="item" data-id="${e.id}" aria-expanded="${o}">${p === "unknown" ? box("none", "var(--muted)", 1, "4 3") : swatch(e.control_type)}<span>${esc(e.lane)}<small>${p === "unknown" ? esc(e.status_note || "Status unknown. Last known: " + e.title) : esc(e.title)}${e.disputed && p === "active" && state.t >= utc("2026-07-01") ? " (disputed)" : ""}</small></span></button>` +
       (o ? `<div class="detail"><p>${nice(e.start)} to ${until(e)}</p><p>${esc(e.note)}</p><p>${CONF[e.geometry_confidence]}. ${BASIS[e.legal_basis]}. Applies to ${esc(e.applies_to)}.</p>${e.stated_reason ? `<p>Stated reason: ${esc(e.stated_reason)}</p>` : ""}${srcs(e)}</div>` : "");
   }).join("") || "<p class='note'>Nothing recorded for the selected types on this date.</p>";
 }
