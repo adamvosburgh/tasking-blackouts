@@ -1,0 +1,45 @@
+/* House style shared with pluto-embeddings and planter-configurator: Roboto Mono, white panels with a
+   1px black rule and square corners, lowercase bold section labels. Hatches carry the only color. */
+:root{color-scheme:light;--bg:#fff;--land:#f4f4f2;--line:#c9c9c5;--ink:#000;--ink2:#666;--muted:#8f8f8b;--border:#ccc;--rule:#000;--hover:#f4f4f2;
+--time_delay:#257de0;--withheld:#f47230;--resolution_cap:#00a384;--customer_control:#8f8f8b;font:12px/1.5 'Roboto Mono',ui-monospace,monospace;color:var(--ink)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+button,input{font:inherit;color:inherit}
+button{border:1px solid var(--border);background:var(--bg);border-radius:0;padding:4px 7px;font-size:11px;color:var(--ink2);cursor:pointer}
+button:hover{border-color:var(--rule);color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #000;outline-offset:1px}
+input{accent-color:#000}
+a{color:inherit;text-underline-offset:2px}
+#map{position:absolute;inset:0;background:var(--bg);z-index:0}
+.panel{position:absolute;z-index:10;background:rgba(255,255,255,.96);border:1px solid var(--rule)}
+#panel{top:12px;left:12px;width:310px;max-height:calc(100% - 24px);overflow:auto;padding:12px 14px 14px}
+#time{left:334px;right:12px;bottom:12px;padding:9px 12px 8px}
+h1{font-size:14px;line-height:1.3;margin:0 0 6px}
+h2{font-size:11px;letter-spacing:.05em;text-transform:lowercase;font-weight:700;margin:0 0 6px}
+section{margin-top:16px}
+.note,.lede{color:var(--ink2);font-size:11px;margin:4px 0}
+#date{font-size:14px;letter-spacing:0;text-transform:none}
+.sw{display:block;width:26px;height:15px;flex:none}
+.item{display:grid;grid-template-columns:26px 1fr;gap:8px;width:100%;text-align:left;border:0;border-top:1px solid #eee;padding:5px 2px;color:var(--ink)}
+.item:hover,.item[aria-expanded=true]{background:var(--hover)}
+.item .sw{margin-top:2px}.item small{display:block;color:var(--ink2);font-size:11px}
+.detail{padding:4px 4px 8px 36px;font-size:11px;background:var(--hover)}.detail p{margin:0 0 5px}
+ul.src{margin:0;padding-left:14px}
+.key{list-style:none;margin:0;padding:0;font-size:11px}.key li,.row{display:grid;grid-template-columns:26px 1fr;gap:8px;margin:5px 0;color:var(--ink2)}.key b{color:var(--ink)}.key .sw{margin-top:1px}
+.row{grid-template-columns:auto 1fr;align-items:center;font-size:11px;color:var(--ink);cursor:pointer}#types .row{grid-template-columns:auto 26px 1fr}
+.row input{margin:0}
+.seg{display:inline-flex;border:1px solid var(--border)}.seg button{border:0;border-right:1px solid #eee;white-space:nowrap}.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--hover)}.seg button[aria-checked=true]{background:#000;color:#fff}
+.bar{display:flex;align-items:center;margin-bottom:4px}#play{width:56px;margin-right:8px}#slider{flex:1;min-width:0;margin:0 -4px 0 auto}@media(min-width:801px){#slider{flex:none;width:calc(100% - 250px + 12px)}.bar>*{flex:none}}
+#lanes svg{display:block;width:100%}#lanes text{font-size:11px;fill:var(--ink2)}#lanes .b{cursor:pointer}
+.leaflet-container{font:11px/1.45 'Roboto Mono',ui-monospace,monospace}
+.leaflet-tooltip{background:rgba(255,255,255,.96);color:var(--ink);border:1px solid var(--rule);border-radius:0;box-shadow:none;white-space:normal;width:max-content;max-width:290px;padding:5px 8px}
+.leaflet-tooltip:before{display:none}
+.leaflet-control-attribution{font-size:10px;color:var(--ink2)}.leaflet-control-attribution a{color:inherit}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--rule);border-radius:0;box-shadow:none}.leaflet-bar a,.leaflet-bar a:first-child,.leaflet-bar a:last-child{border-radius:0!important;color:#000}
+.lbl{color:#5c5c58;font-size:11px;white-space:nowrap;text-align:center;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}.lbl.sea{font-style:italic}
+dialog{border:1px solid var(--rule);border-radius:0;max-width:min(1200px,94vw);max-height:88vh;padding:16px;background:#fff}
+dialog#notes{max-width:680px}dialog form{float:right}dialog::backdrop{background:rgba(255,255,255,.7)}
+.scroll{overflow:auto;max-height:70vh;clear:both}table{border-collapse:collapse;font-size:11px;min-width:1050px}th,td{text-align:left;vertical-align:top;padding:6px 12px 6px 0;border-bottom:1px solid #eee}th{position:sticky;top:0;background:#fff}
+@media(max-width:800px){html,body{overflow:auto;height:auto}#map{position:relative;height:60vh}.panel{position:static;border-width:1px 0 0;max-height:none!important;width:auto!important}#range{display:none}}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{border-radius:0;box-shadow:none;border:1px solid var(--rule)}.leaflet-popup-tip-container{display:none}.leaflet-popup-content{margin:7px 10px;font:11px/1.45 'Roboto Mono',monospace}

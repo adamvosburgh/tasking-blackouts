@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satellite imagery restrictions, Persian Gulf and region</title>
+<meta name="description" content="What satellite imagery was delayed, withheld or limited around the Persian Gulf, how, when, and how well each boundary is known.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" role="application" aria-label="Map"></div>
+<div id="time" class="panel">
+  <div class="bar">
+    <button id="play">Play</button>
+    <div id="range" class="seg" role="radiogroup" aria-label="Time range"></div>
+    <input id="slider" type="range" step="1" aria-label="Date">
+  </div>
+  <div id="lanes"></div>
+</div>
+<aside id="panel" class="panel">
+  <h1>Satellite imagery restrictions around the Persian Gulf</h1>
+  <p class="lede">Which images were held back, how, and how well each boundary is actually known.</p>
+  <section><h2 id="date"></h2><div id="active"></div></section>
+  <section><h2>Hatch: type of control</h2><div id="types"></div></section>
+  <section><h2>Outline: how well the edge is known</h2><ul class="key" id="edges"></ul></section>
+  <section>
+    <h2>Measured layers</h2>
+    <label class="row"><input type="checkbox" id="planet" checked>Planet: gaps in its catalogue</label>
+    <p class="note" id="planet-note"></p>
+    <div id="sensor" class="seg" role="radiogroup" aria-label="Measured layer"></div>
+    <p class="note" id="measured"></p>
+    <label class="row"><input type="checkbox" id="bases">Gulf bases named in reporting (context only)</label>
+  </section>
+  <section><button id="open-table">Records and sources</button> <button id="open-notes">Method and limits</button>
+  <p class="note">Boundaries: <a href="https://www.naturalearthdata.com">Natural Earth</a>. Contains Copernicus catalogue metadata. Map: <a href="https://leafletjs.com">Leaflet</a>.</p></section>
+</aside>
+<dialog id="table"><form method="dialog"><button>Close</button></form><h2>All records and sources</h2><div class="scroll"><table></table></div></dialog>
+<dialog id="notes"><form method="dialog"><button>Close</button></form>
+  <h2>Method and limits</h2>
+  <p><b>Do not read hatched countries as blackout boundaries.</b> Planet published place names, not an outline. Vantor published neither, so it appears only in the timeline.</p>
+  <p><b>Planet.</b> At points across the region, Planet's catalogue was asked how many PlanetScope images it holds for each capture day in 2026. The cross-hatch marks cells holding under a tenth of their January and February rate; a wider hatch marks under half. Cells are 1 degree, refined to a quarter degree along the edge, so the edge is good to about 25 km. One ordinary account was used, and what it can see may differ from what other customers see. A gap is not by itself proof of a deliberate hold: far from shore, Planet collects little at any time, and those cells are left blank. Click the map for the counts.</p>
+  <p><b>Sentinel.</b> For each Sentinel image, the Copernicus catalogue records when it was captured, when the finished file arrived, and when it was published. An ordinary image is published within minutes of arriving. Held ones wait about 22 hours, which puts them roughly 24 to 28 hours after capture. A pass counts as held when that wait is <span id="hold"></span> hours or more, so slow processing is not mistaken for a hold. Images published more than 72 hours after capture are dropped as backfill. Results are grouped by half-month. <span id="meta"></span></p>
+  <p>Sentinel-2 is shown by its own tile grid. Sentinel-1 has no fixed tiles, so it is shown on a half-degree grid, and edges there are only good to about 50 km. This layer says nothing about commercial providers.</p>
+  @@WATER@@
+  <p><b>Boundaries.</b> Natural Earth 1:10m, simplified; drawing a line is not an endorsement of it. The resolution cap is drawn on Natural Earth's Israel, without the West Bank, Gaza, East Jerusalem and the Golan Heights, which are drawn separately, with a dashed outline, as reported practice.</p>
+  <p><b>Sources.</b> The records table marks any source that could not be opened when this was compiled. Those claims rest on earlier research notes and need checking before you cite them.</p>
+</dialog>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <pattern id="h-time_delay" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="var(--time_delay)" stroke-width="1.6" fill="none"/></pattern>
+  <pattern id="h-withheld" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9M0 0H9" stroke="var(--withheld)" stroke-width="1.6" fill="none"/></pattern>
+  <pattern id="h-resolution_cap" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(0)"><path d="M0 0V6" stroke="var(--resolution_cap)" stroke-width="1.6" fill="none"/></pattern>
+  <pattern id="h-dense" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4" stroke="var(--time_delay)" stroke-width="1.6" fill="none"/></pattern>
+  <pattern id="h-ink" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#000" stroke-width="1.2" fill="none"/></pattern>
+  <pattern id="h-ink-dense" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4" stroke="#000" stroke-width="1.2" fill="none"/></pattern>
+</defs></svg>
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
